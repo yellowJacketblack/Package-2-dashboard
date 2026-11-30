@@ -445,8 +445,7 @@ async function fetchAnalysisResults(analysisType) {
 }
 
 async function fetchAllPopularityData() {
-    // Fetch all popularity_* analysis types
-    const { data, error } = await supabaseClient
+    const { data: rows, error } = await supabaseClient
         .from('analysis_results')
         .select('*')
         .like('analysis_type', 'popularity_%')
@@ -454,22 +453,34 @@ async function fetchAllPopularityData() {
     
     if (error) throw error;
     
-    // Group by analysis_type, keeping only the most recent per brand
-    const grouped = {};
-    for (const row of data) {
-        const key = row.analysis_type;
-        if (!grouped[key]) {
-            grouped[key] = {};
+    // Reconstruct the expected structure dynamically
+    const grouped = {
+        popularity_chart_data: {},
+        popularity_descriptive_stats: {},
+        popularity_cagr: {},
+        popularity_linear_regression: {},
+        popularity_moving_avg_7day: {},
+        popularity_moving_avg_30day: {},
+        popularity_peak_detection: {},
+        popularity_correlation: null
+    };
+    
+    for (const row of rows) {
+        const parsed = JSON.parse(row.results);
+        
+        // Special handling for correlation (single record, no brand)
+        if (row.analysis_type === 'popularity_correlation') {
+            grouped.popularity_correlation = parsed;
+            continue;
         }
-        // For per-brand results, store by brand
+        
+        // For per-brand data: add to the corresponding object
         if (row.brand) {
-            if (!grouped[key][row.brand]) {
-                grouped[key][row.brand] = JSON.parse(row.results);
-            }
-        } else {
-            // Single record (like correlation matrix)
-            if (!grouped[key].data) {
-                grouped[key].data = JSON.parse(row.results);
+            // Remove 'popularity_' prefix to get the category
+            const category = row.analysis_type.replace('popularity_', '');
+            
+            if (category in grouped) {
+                grouped[row.analysis_type][row.brand] = parsed;
             }
         }
     }
