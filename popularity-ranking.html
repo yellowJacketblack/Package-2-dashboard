@@ -445,16 +445,23 @@ async function fetchAnalysisResults(analysisType) {
 }
 
 async function fetchAllPopularityData() {
+    console.log('Fetching popularity data...');
+    
     const { data: rows, error } = await supabaseClient
         .from('analysis_results')
         .select('*')
         .like('analysis_type', 'popularity_%')
         .order('computed_at', { ascending: false });
-    
-    if (error) throw error;
-    
-    // Reconstruct the expected structure dynamically
-    const grouped = {
+
+    if (error) {
+        console.error('Supabase error:', error);
+        throw error;
+    }
+
+    console.log(`Fetched ${rows?.length || 0} rows from Supabase`);
+
+    // Initialize the structure code expects
+    const result = {
         popularity_chart_data: {},
         popularity_descriptive_stats: {},
         popularity_cagr: {},
@@ -464,28 +471,54 @@ async function fetchAllPopularityData() {
         popularity_peak_detection: {},
         popularity_correlation: null
     };
-    
-    for (const row of rows) {
-        const parsed = JSON.parse(row.results);
-        
-        // Special handling for correlation (single record, no brand)
-        if (row.analysis_type === 'popularity_correlation') {
-            grouped.popularity_correlation = parsed;
-            continue;
-        }
-        
-        // For per-brand data: add to the corresponding object
-        if (row.brand) {
-            // Remove 'popularity_' prefix to get the category
-            const category = row.analysis_type.replace('popularity_', '');
+
+    // Process each row
+    rows.forEach(row => {
+        try {
+            const parsed = JSON.parse(row.results);
+            const analysisType = row.analysis_type;
             
-            if (category in grouped) {
-                grouped[row.analysis_type][row.brand] = parsed;
+            // Handle correlation separately (no brand)
+            if (analysisType === 'popularity_correlation') {
+                result.popularity_correlation = parsed;
+                return;
             }
+            
+            // Handle per-brand data
+            if (row.brand && analysisType === 'popularity_chart_data') {
+                result.popularity_chart_data[row.brand] = parsed;
+            }
+            else if (row.brand && analysisType === 'popularity_descriptive_stats') {
+                result.popularity_descriptive_stats[row.brand] = parsed;
+            }
+            else if (row.brand && analysisType === 'popularity_cagr') {
+                result.popularity_cagr[row.brand] = parsed;
+            }
+            else if (row.brand && analysisType === 'popularity_linear_regression') {
+                result.popularity_linear_regression[row.brand] = parsed;
+            }
+            else if (row.brand && analysisType === 'popularity_moving_avg_7day') {
+                result.popularity_moving_avg_7day[row.brand] = parsed;
+            }
+            else if (row.brand && analysisType === 'popularity_moving_avg_30day') {
+                result.popularity_moving_avg_30day[row.brand] = parsed;
+            }
+            else if (row.brand && analysisType === 'popularity_peak_detection') {
+                result.popularity_peak_detection[row.brand] = parsed;
+            }
+        } catch (parseError) {
+            console.warn(`Failed to parse row ${row.id}:`, parseError);
         }
-    }
-    
-    return grouped;
+    });
+
+    // Debug logging
+    console.log('Result structure:', {
+        chartBrands: Object.keys(result.popularity_chart_data),
+        statsBrands: Object.keys(result.popularity_descriptive_stats),
+        hasCorrelation: !!result.popularity_correlation
+    });
+
+    return result;
 }
 
 // ============================================
@@ -588,7 +621,7 @@ function renderTrendChart(data) {
     // Store chart data for MA toggling
     // chart_data is saved as a single record, so it's nested under .data
     let chartDataRaw = data.popularity_chart_data || {};
-    allChartData = chartDataRaw.data || chartDataRaw; // Unwrap .data if present
+    allChartData = chartDataRaw || {}; // Unwrap .data if present
 
     // ← added: derive sorted unique dates from all brands
     const dateSet = new Set();
