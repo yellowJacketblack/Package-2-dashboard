@@ -196,9 +196,19 @@
     <script src="assets/js/config.js"></script>
     <script src="assets/js/auth.js"></script>
     <script src="assets/js/timezone.js"></script>
+    <script src="ui.js"></script>
+    <script src="emerging-declining.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        if (await checkRoleAccess(['viewer', 'seller', 'administrator'])) {
+            loadEmergingDeclining();
+        }
+    });
+    </script>
     <script>
         // Check role access for viewer, seller, or administrator
         checkRoleAccess(['viewer', 'seller', 'administrator']);
+        loadKeywordDiscovery();
 
         // ============================================
         // KEYWORD DISCOVERY LOGIC
@@ -286,7 +296,7 @@
             else if (score >= 65) badgeClass = 'badge-info';
             else if (score >= 50) badgeClass = 'badge-warning';
             else if (score < 35) badgeClass = 'badge-danger';
-            
+
             return '<span class="badge ' + badgeClass + '">' + score + '</span>';
         }
 
@@ -296,7 +306,7 @@
             container.innerHTML = '';
 
             const summary = data.summary || {};
-            
+
             const cards = [
                 { label: 'Total Keywords', value: summary.total_keywords_discovered || 0, class: '' },
                 { label: 'ATPP Keywords', value: summary.atpp_keyword_count || 0, class: 'admin' },
@@ -362,7 +372,7 @@
                 const row = document.createElement('tr');
                 row.style.cursor = 'pointer';
                 row.onclick = () => showKeywordDetail(item);
-                
+
                 row.innerHTML = `
                     <td><strong>${idx + 1}</strong></td>
                     <td><span class="badge badge-admin">${item.brand}</span></td>
@@ -528,8 +538,8 @@
                                 <span class="badge ${patternBadge.class}">${patternBadge.label}</span>
                             </div>
                             <div class="list-item-subtitle">
-                                Appearances: ${p.appearance_count} | 
-                                First: ${p.first_seen || 'N/A'} | 
+                                Appearances: ${p.appearance_count} |
+                                First: ${p.first_seen || 'N/A'} |
                                 Last: ${p.last_seen || 'N/A'}
                             </div>
                         </div>
@@ -550,10 +560,10 @@
             }
 
             const total = Object.values(distribution).reduce((a, b) => a + b, 0);
-            
+
             container.innerHTML = '<div class="bar-chart">' + Object.entries(distribution).map(([signal, count]) => {
                 const percentage = total > 0 ? ((count / total) * 100).toFixed(1) : 0;
-                const signalClass = signal === 'rising' ? 'fill-primary' : 
+                const signalClass = signal === 'rising' ? 'fill-primary' :
                                    signal === 'high' ? 'fill-secondary' :
                                    signal === 'declining' ? 'fill-admin' : 'fill-accent';
                 return `

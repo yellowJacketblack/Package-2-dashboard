@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GIRL, the Butler</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="style.css"> <!— create asset folder on local computer/>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -24,10 +24,10 @@
                         <path d="M28 40l8 8 16-16"/>
                     </svg>
                 </div>
-                
+
                 <h1>GIRL, the Butler</h1>
                 <p class="auth-description">Please authenticate to continue</p>
-                
+
                 <!-- LINE Login Button -->
                 <button id="line-login-btn" class="btn btn-line">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
@@ -51,18 +51,18 @@
         <span class="close-btn" id="close-modal">&times;</span>
         <h2>Enter Your Email</h2>
         <p class="modal-description">You'll receive a magic link to sign in</p>
-        
+
         <form id="email-login-form">
-            <input 
-                type="email" 
-                id="email-input" 
-                placeholder="your@email.com" 
+            <input
+                type="email"
+                id="email-input"
+                placeholder="your@email.com"
                 required
                 class="email-input"
             >
             <button type="submit" class="btn btn-submit">Send Magic Link</button>
         </form>
-        
+
         <div id="email-success" class="success-message hidden">
             Check your email for a magic link!
         </div>
@@ -71,7 +71,7 @@
         <!-- Role Selection (hidden until after LINE auth) -->
         <div id="role-section" class="role-section hidden">
             <h2>Select Your Role</h2>
-            
+
             <div class="role-buttons">
                 <!-- Seller Button -->
                 <a href="seller.html" class="btn btn-role seller">
@@ -119,6 +119,7 @@
     </div>
 <script src="assets/js/config.js"></script>
     <script src="assets/js/timezone.js"></script>
-    <script src="assets/js/auth.js"></script>
+    <script src="auth.js"></script>
+    <script src="administrator.js"></script>
 </body>
 </html>

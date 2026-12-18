@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GIRL, the Butler — Administrator</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
@@ -264,7 +264,7 @@
         <span class="alert-icon">✓</span>
         <div>
             <strong>Success!</strong> Inventory prompt saved to The Library.
-            <button onclick="document.getElementById('inventory-success').classList.add('hidden')" 
+            <button onclick="document.getElementById('inventory-success').classList.add('hidden')"
                     style="float: right; border: none; background: none; cursor: pointer; font-size: 1.2rem;">×</button>
         </div>
     </div>
@@ -286,11 +286,11 @@
         </div>
         <div class="card-body">
             <form id="inventory-form" onsubmit="submitInventoryPrompt(event)">
-                
+
                 <!-- Section 1: Keyword Discovery -->
                 <div class="form-section">
                     <div class="form-section-title">Keyword Discovery (from AnswerThePublic)</div>
-                    
+
                     <div class="form-row">
                         <!-- Field 1: Brand -->
                         <div class="form-group">
@@ -309,9 +309,9 @@
                             <label class="form-label" for="inv-keyword">
                                 Keyword <span class="required">*</span>
                             </label>
-                            <input type="text" 
-                                   id="inv-keyword" 
-                                   class="form-input" 
+                            <input type="text"
+                                   id="inv-keyword"
+                                   class="form-input"
                                    placeholder="e.g., coach brooklyn bag"
                                    required>
                         </div>
@@ -357,9 +357,9 @@
                         <label class="form-label" for="inv-date-captured">
                             Date Captured <span class="required">*</span>
                         </label>
-                        <input type="date" 
-                               id="inv-date-captured" 
-                               class="form-input" 
+                        <input type="date"
+                               id="inv-date-captured"
+                               class="form-input"
                                required>
                     </div>
                 </div>
@@ -367,15 +367,15 @@
                 <!-- Section 2: Inventory Acquisition Details -->
                 <div class="form-section">
                     <div class="form-section-title">Inventory Acquisition Details (optional but recommended for ROI)</div>
-                    
+
                     <div class="form-row">
                         <!-- Field 6: Date Acquired -->
                         <div class="form-group">
                             <label class="form-label" for="inv-date-acquired">
                                 Date Acquired
                             </label>
-                            <input type="date" 
-                                   id="inv-date-acquired" 
+                            <input type="date"
+                                   id="inv-date-acquired"
                                    class="form-input">
                         </div>
 
@@ -384,9 +384,9 @@
                             <label class="form-label" for="inv-vendor">
                                 Vendor
                             </label>
-                            <input type="text" 
-                                   id="inv-vendor" 
-                                   class="form-input" 
+                            <input type="text"
+                                   id="inv-vendor"
+                                   class="form-input"
                                    placeholder="e.g., eBay seller, thrift store, outlet">
                         </div>
                     </div>
@@ -397,9 +397,9 @@
                             <label class="form-label" for="inv-location">
                                 Acquisition Location
                             </label>
-                            <input type="text" 
-                                   id="inv-location" 
-                                   class="form-input" 
+                            <input type="text"
+                                   id="inv-location"
+                                   class="form-input"
                                    placeholder="e.g., Houston, TX or online">
                         </div>
 
@@ -408,11 +408,11 @@
                             <label class="form-label" for="inv-price">
                                 Acquisition Price (USD)
                             </label>
-                            <input type="number" 
-                                   id="inv-price" 
-                                   class="form-input" 
-                                   step="0.01" 
-                                   min="0" 
+                            <input type="number"
+                                   id="inv-price"
+                                   class="form-input"
+                                   step="0.01"
+                                   min="0"
                                    placeholder="e.g., 45.00">
                         </div>
                     </div>
@@ -420,13 +420,13 @@
 
                 <!-- Submit Button -->
                 <div class="card-footer">
-                    <button type="button" 
-                            class="btn btn-secondary" 
+                    <button type="button"
+                            class="btn btn-secondary"
                             onclick="resetInventoryForm()">
                         Clear Form
                     </button>
-                    <button type="submit" 
-                            class="btn btn-submit" 
+                    <button type="submit"
+                            class="btn btn-submit"
                             id="inventory-submit-btn">
                         Save to The Library
                     </button>
@@ -2393,77 +2393,29 @@ onclick="document.getElementById('alerts-log-error').classList.add('hidden')">×
     <script src="assets/js/config.js"></script>
     <script src="assets/js/timezone.js"></script>
     <script src="assets/js/auth.js"></script>
-    <script>
-        // ============================================
-        // Administrator Page Logic
-        // ============================================
-        document.addEventListener('DOMContentLoaded', async () => {
-            // Guard: only administrators can access
-            const accessGranted = await checkRoleAccess('administrator');
-            if (!accessGranted) return;
-            // Logout button
-            document.getElementById('admin-sidebar').classList.add('visible');
-            document.getElementById('sidebar-toggle').classList.remove('hidden');
-            document.getElementById('admin-content').classList.add('sidebar-open');
-            // Load all data
-            loadPendingUsers();
-            loadExistingUsers();
-            setDefaultInventoryDate();
-            setDefaultRoiDate();
-            loadSearchStrategies();
-            loadBrands();
-            loadAlertsLog();
-            loadPopularityData();
-            loadPurchaseKeywords();
-            loadBrandComparison();
-            loadEmergingDeclining();
-            loadKeywordDiscovery();
-    // Logout button
-    document.getElementById('sidebar-logout-btn').addEventListener('click', logout);
-});
-        // ============================================
-        // SIDEBAR TOGGLE (for mobile)
-        // ============================================
-        document.getElementById('sidebar-toggle').addEventListener('click', () => {
-            const sidebar = document.getElementById('admin-sidebar');
-            const content = document.getElementById('admin-content');
-            sidebar.classList.toggle('visible');
-            content.classList.toggle('sidebar-open');
-        });
+    <script src="ui.js"></script>
+    <script src="users.js"></script>
+    <script src="inventory-prompts.js"></script>
+    <script src="sell-prompts.js"></script>
+    <script src="google-trends.js"></script>
+    <script src="roi-prompts.js"></script>
+    <script src="search-strategies.js"></script>
+    <script src="brand-metadata.js"></script>
+    <script src="line-alerts.js"></script>
+    <script src="popularity-ranking.js"></script>
+    <script src="purchase-keywords.js"></script>
+    <script src="friday-report.js"></script>
+    <script src="brand-comparison.js"></script>
+    <script src="emerging-declining.js"></script>
+    <script src="keyword-discovery.js"></script>
+    <script src="administrator.js"></script>
 
-        // ============================================
-        // PAGE NAVIGATION
-        // ============================================
-        function showPage(pageId) {
-            // Hide all pages
-            document.querySelectorAll('.admin-page').forEach(page => {
-                page.classList.remove('active');
-            });
-
-            // Show selected page
-            document.getElementById(pageId).classList.add('active');
-
-            // Update nav links
-            document.querySelectorAll('.admin-nav-link').forEach(link => {
-                link.classList.remove('active');
-            });
-
-            // Mark clicked link as active
-            document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
-
-            // Close sidebar on mobile after clicking a link
-            if (window.innerWidth <= 768) {
-                document.getElementById('admin-sidebar').classList.remove('visible');
-                document.getElementById('admin-content').classList.remove('sidebar-open');
-            }
-        }
-
-        // Make showPage globally accessible
-        window.showPage = showPage;
-
-        // ============================================
-        // SECTION 1: Pending Users
-        // ============================================
+        <!--
+            // ============================================
+            // SECTION 1: Pending Users
+            // ============================================
+        -->
+        <script>
         async function loadPendingUsers() {
             const loadingEl = document.getElementById('pending-loading');
             const emptyEl = document.getElementById('pending-empty');
@@ -2585,7 +2537,7 @@ onclick="document.getElementById('alerts-log-error').classList.add('hidden')">×
             const loadingEl = document.getElementById('existing-loading');
             const emptyEl = document.getElementById('existing-empty');
             const listEl = document.getElementById('existing-users-list');
-            
+
             try {
                 const { data: users, error } = await supabaseClient
                     .from('user_profiles')
@@ -2683,20 +2635,20 @@ function setDefaultInventoryDate() {
 // Submit inventory prompt to Supabase
 async function submitInventoryPrompt(event) {
     event.preventDefault();
-    
+
     const submitBtn = document.getElementById('inventory-submit-btn');
     const successAlert = document.getElementById('inventory-success');
     const errorAlert = document.getElementById('inventory-error');
     const errorMsg = document.getElementById('inventory-error-message');
-    
+
     // Hide previous alerts
     successAlert.classList.add('hidden');
     errorAlert.classList.add('hidden');
-    
+
     // Disable button during submission
     submitBtn.disabled = true;
     submitBtn.textContent = 'Saving...';
-    
+
     // Gather form data
     const data = {
         brand: document.getElementById('inv-brand').value,
@@ -2707,27 +2659,27 @@ async function submitInventoryPrompt(event) {
         date_acquired: document.getElementById('inv-date-acquired').value || null,
         vendor: document.getElementById('inv-vendor').value.trim() || null,
         acquisition_location: document.getElementById('inv-location').value.trim() || null,
-        acquisition_price: document.getElementById('inv-price').value 
-            ? parseFloat(document.getElementById('inv-price').value) 
+        acquisition_price: document.getElementById('inv-price').value
+            ? parseFloat(document.getElementById('inv-price').value)
             : null,
     };
-    
+
     try {
         const { error } = await supabaseClient
             .from('inventory_prompts')
             .insert([data]);
-        
+
         if (error) throw error;
-        
+
         // Show success
         successAlert.classList.remove('hidden');
-        
+
         // Reset form
         resetInventoryForm();
-        
+
         // Reload recent entries
         loadRecentInventory();
-        
+
     } catch (err) {
         errorMsg.textContent = err.message;
         errorAlert.classList.remove('hidden');
@@ -2741,7 +2693,7 @@ async function submitInventoryPrompt(event) {
 function resetInventoryForm() {
     document.getElementById('inventory-form').reset();
     setDefaultInventoryDate();
-    
+
     // Hide alerts
     document.getElementById('inventory-success').classList.add('hidden');
     document.getElementById('inventory-error').classList.add('hidden');
@@ -2750,20 +2702,20 @@ function resetInventoryForm() {
 // Load recent inventory entries (last 5)
 async function loadRecentInventory() {
     const listEl = document.getElementById('recent-inventory-list');
-    
+
     if (listEl) {
         listEl.innerHTML = '<div class="loading"><div class="loading-spinner"></div><p>Loading recent entries...</p></div>';
     }
-    
+
     try {
         const { data, error } = await supabaseClient
             .from('inventory_prompts')
             .select('*')
             .order('created_at', { ascending: false })
             .limit(5);
-        
+
         if (error) throw error;
-        
+
         if (!data || data.length === 0) {
             listEl.innerHTML = `
                 <div class="empty-state">
@@ -2773,7 +2725,7 @@ async function loadRecentInventory() {
             `;
             return;
         }
-        
+
         listEl.innerHTML = data.map(item => `
             <div class="list-item">
                 <div class="list-item-content">
@@ -2789,7 +2741,7 @@ async function loadRecentInventory() {
                 </div>
             </div>
         `).join('');
-        
+
     } catch (err) {
         listEl.innerHTML = `
             <div class="alert alert-danger">
@@ -2806,7 +2758,7 @@ window.loadRecentInventory = loadRecentInventory;
 window.setDefaultInventoryDate = setDefaultInventoryDate;
 
 // ============================================
-// SECTION 4: Sell Prompts 
+// SECTION 4: Sell Prompts
 // ============================================
 
 // Binary toggle: show/hide sell details form
@@ -3022,7 +2974,7 @@ function previewCsvFile() {
             const isHeader = idx === 0;
             html += '<tr' + (isHeader ? ' style="background: #e9ecef; font-weight: bold;"' : '') + '>';
             cells.forEach(cell => {
-                html += isHeader 
+                html += isHeader
                     ? '<th style="padding: 6px; border: 1px solid #dee2e6; text-align: left;">' + cell + '</th>'
                     : '<td style="padding: 6px; border: 1px solid #dee2e6;">' + cell + '</td>';
             });
@@ -3042,7 +2994,7 @@ function previewCsvFile() {
 // Parse CSV text to JSON array
 function parseCsvToJson(csvText) {
     const lines = csvText.split('\n').filter(line => line.trim());
-    
+
     if (lines.length === 0) return [];
 
     // Google Trends CSVs often have metadata lines at the top
@@ -3574,7 +3526,7 @@ return;
 
 // Step 2: Fetch all inventory, sells, google trends, and roi data
 // We need data within range of all pending strategies
-const oldestDate = pendingStrategies.reduce((min, s) => 
+const oldestDate = pendingStrategies.reduce((min, s) =>
 s.strategy_date < min ? s.strategy_date : min, pendingStrategies[0].strategy_date);
 const newestDatePlus7 = new Date();
 newestDatePlus7.setDate(newestDatePlus7.getDate() + 1);
@@ -4117,14 +4069,14 @@ listEl.innerHTML = data.map(alert => {
 const typeBadge = getAlertTypeBadge(alert.alert_type);
 const statusBadge = getDeliveryStatusBadge(alert.delivery_status);
 const timestamp = new Date(alert.alert_timestamp).toLocaleString();
-const recipient = alert.recipient_line_user_id 
-? `<span class="mono">${alert.recipient_line_user_id.substring(0, 12)}...</span>` 
+const recipient = alert.recipient_line_user_id
+? `<span class="mono">${alert.recipient_line_user_id.substring(0, 12)}...</span>`
 : '<span style="color: #999;">N/A</span>';
-const errorButton = alert.error_message 
-? `<button class="btn btn-sm btn-danger" onclick="viewAlertError('${alert.id}')">View Error</button>` 
+const errorButton = alert.error_message
+? `<button class="btn btn-sm btn-danger" onclick="viewAlertError('${alert.id}')">View Error</button>`
 : '';
-const strategyLink = alert.strategy_id 
-? `<span class="font-sm" style="color: #888;">Strategy: ${alert.strategy_id.substring(0, 8)}...</span>` 
+const strategyLink = alert.strategy_id
+? `<span class="font-sm" style="color: #888;">Strategy: ${alert.strategy_id.substring(0, 8)}...</span>`
 : '';
 
 return `
@@ -5555,7 +5507,7 @@ function edRenderSummaryCards(data) {
     const netGrowth = totalEmerging - totalDeclining;
     const brandsTracked = (data.brandSummary || []).length;
     const monthsTracked = edAvailableMonths.length;
-    const growthRate = totalDeclining > 0 
+    const growthRate = totalDeclining > 0
         ? ((totalEmerging - totalDeclining) / totalDeclining * 100).toFixed(1) + '%'
         : 'N/A';
 
@@ -5843,11 +5795,11 @@ function edRenderBrandSummaryTable(data) {
         const emerging = b.total_emerging || 0;
         const declining = b.total_declining || 0;
         const net = emerging - declining;
-        const growthRate = declining > 0 
-            ? ((emerging - declining) / declining * 100).toFixed(1) + '%' 
+        const growthRate = declining > 0
+            ? ((emerging - declining) / declining * 100).toFixed(1) + '%'
             : 'N/A';
         const monthsTracked = b.months_tracked || 0;
-        
+
         let statusBadge = '';
         if (net > 0) {
             statusBadge = '<span class="badge badge-success">Growing</span>';
@@ -6032,7 +5984,7 @@ function kdGetScoreBadge(score) {
     else if (score >= 65) badgeClass = 'badge-info';
     else if (score >= 50) badgeClass = 'badge-warning';
     else if (score < 35) badgeClass = 'badge-danger';
-    
+
     return '<span class="badge ' + badgeClass + '">' + score + '</span>';
 }
 
@@ -6042,7 +5994,7 @@ function kdRenderSummaryCards(data) {
     container.innerHTML = '';
 
     const summary = data.summary || {};
-    
+
     const cards = [
         { label: 'Total Keywords', value: summary.total_keywords_discovered || 0, class: '' },
         { label: 'ATPP Keywords', value: summary.atpp_keyword_count || 0, class: 'admin' },
@@ -6108,7 +6060,7 @@ function kdRenderTable(data) {
         const row = document.createElement('tr');
         row.style.cursor = 'pointer';
         row.onclick = () => showKeywordDetail(item);
-        
+
         row.innerHTML = `
             <td><strong>${idx + 1}</strong></td>
             <td><span class="badge badge-admin">${item.brand}</span></td>
@@ -6274,8 +6226,8 @@ function kdRenderPatterns(data) {
                         <span class="badge ${patternBadge.class}">${patternBadge.label}</span>
                     </div>
                     <div class="list-item-subtitle">
-                        Appearances: ${p.appearance_count} | 
-                        First: ${p.first_seen || 'N/A'} | 
+                        Appearances: ${p.appearance_count} |
+                        First: ${p.first_seen || 'N/A'} |
                         Last: ${p.last_seen || 'N/A'}
                         ${p.categories.length > 0 ? ' | Categories: ' + p.categories.join(', ') : ''}
                     </div>
@@ -6297,10 +6249,10 @@ function kdRenderSignalDistribution(data) {
     }
 
     const total = Object.values(distribution).reduce((a, b) => a + b, 0);
-    
+
     container.innerHTML = '<div class="bar-chart">' + Object.entries(distribution).map(([signal, count]) => {
         const percentage = total > 0 ? ((count / total) * 100).toFixed(1) : 0;
-        const signalClass = signal === 'rising' ? 'fill-primary' : 
+        const signalClass = signal === 'rising' ? 'fill-primary' :
                            signal === 'high' ? 'fill-secondary' :
                            signal === 'declining' ? 'fill-admin' : 'fill-accent';
         return `
@@ -6387,7 +6339,7 @@ window.loadBrandComparison = loadBrandComparison;
 // Make functions globally accessible
 window.loadPurchaseKeywords = loadPurchaseKeywords;
 window.resetPkFilters = resetPkFilters;
-        
+
 // Make functions globally accessible
 window.loadPopularityData = loadPopularityData;
 window.popToggleMA = popToggleMA;
@@ -6397,7 +6349,7 @@ window.loadAlertsLog = loadAlertsLog;
 window.resetAlertsFilters = resetAlertsFilters;
 window.viewAlertError = viewAlertError;
 window.closeAlertErrorModal = closeAlertErrorModal;
-        
+
 // Make functions globally accessible
 window.loadBrands = loadBrands;
 window.toggleBrandForm = toggleBrandForm;

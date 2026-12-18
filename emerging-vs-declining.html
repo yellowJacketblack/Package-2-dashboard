@@ -190,7 +190,14 @@
     <script src="assets/js/config.js"></script>
     <script src="assets/js/auth.js"></script>
     <script src="assets/js/timezone.js"></script>
+    <script src="ui.js"></script>
+    <script src="emerging-declining.js"></script>
     <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        if (await checkRoleAccess(['viewer', 'seller', 'administrator'])) {
+            loadEmergingDeclining();
+        }
+    });
         // Check role access (Viewer, Seller, or Administrator)
         checkRoleAccess(['viewer', 'seller', 'administrator']);
 
@@ -324,7 +331,7 @@
             const netGrowth = totalEmerging - totalDeclining;
             const brandsTracked = (data.brandSummary || []).length;
             const monthsTracked = edAvailableMonths.length;
-            const growthRate = totalDeclining > 0 
+            const growthRate = totalDeclining > 0
                 ? ((totalEmerging - totalDeclining) / totalDeclining * 100).toFixed(1) + '%'
                 : 'N/A';
 
@@ -613,11 +620,11 @@
                 const emerging = b.total_emerging || 0;
                 const declining = b.total_declining || 0;
                 const net = emerging - declining;
-                const growthRate = declining > 0 
-                    ? ((emerging - declining) / declining * 100).toFixed(1) + '%' 
+                const growthRate = declining > 0
+                    ? ((emerging - declining) / declining * 100).toFixed(1) + '%'
                     : 'N/A';
                 const monthsTracked = b.months_tracked || 0;
-                
+
                 let statusBadge = '';
                 if (net > 0) {
                     statusBadge = '<span class="badge badge-success">Growing</span>';
